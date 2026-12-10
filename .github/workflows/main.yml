@@ -6,16 +6,8 @@ on:
   pull_request:
     branches: ['**']
 
-# Required permissions for GitHub Pages deployment
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment
-concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+  contents: read
 
 jobs:
   lint-and-format:
@@ -43,7 +35,7 @@ jobs:
   test:
     name: Test (Shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
     needs: lint-and-format
-    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' }}
+    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/service' }}
     runs-on: ubuntu-latest
     env:
       API_URL: ${{ secrets.API_URL }}
@@ -67,9 +59,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-
       - name: Run Playwright tests (sharded)
         run: npx playwright test --config=config/playwright.config.ts --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
 
@@ -92,9 +81,13 @@ jobs:
   allure-report:
     name: Generate & Publish Allure Report
     needs: test
-    # Only run for master, service, and ui branches
-    if: ${{ !cancelled() && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/service' || github.ref == 'refs/heads/ui') }}
+    if: ${{ !cancelled() && needs.test.result != 'skipped' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/service') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: gh-pages
 
