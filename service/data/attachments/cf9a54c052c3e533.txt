@@ -1,0 +1,19 @@
+[INFO] api.spec Response Body: {
+  bookingid: 4676,
+  booking: {
+    firstname: 'Bo',
+    lastname: 'Heller',
+    totalprice: 481,
+    depositpaid: false,
+    bookingdates: { checkin: '2026-08-10', checkout: '2027-06-02' },
+    additionalneeds: '&kzHT+\\j}!'
+  }
+}
+[INFO] api.spec Update Response Body: {
+  firstname: 'Wilson',
+  lastname: 'Pollich',
+  totalprice: 396,
+  depositpaid: false,
+  bookingdates: { checkin: '2026-08-04', checkout: '2027-01-22' },
+  additionalneeds: 'p,30p4iH;u'
+}

@@ -1,0 +1,13 @@
+[INFO] api.spec Response Body: {
+  bookingid: 4679,
+  booking: {
+    firstname: 'Shyanne',
+    lastname: 'Auer',
+    totalprice: 763,
+    depositpaid: false,
+    bookingdates: { checkin: '2026-09-19', checkout: '2027-09-24' },
+    additionalneeds: 'np<YgF.O=H'
+  }
+}
+[INFO] api.spec Delete Response Status: 201
+[INFO] api.spec Get Response Status after deletion: 404

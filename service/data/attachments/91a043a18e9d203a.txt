@@ -1,0 +1,11 @@
+[INFO] api.spec Response Body: {
+  bookingid: 4674,
+  booking: {
+    firstname: 'Otha',
+    lastname: 'Franey',
+    totalprice: 566,
+    depositpaid: false,
+    bookingdates: { checkin: '2026-10-15', checkout: '2027-11-13' },
+    additionalneeds: 'lKk4xWkpLJ'
+  }
+}
