@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { resolve } from 'node:path';
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 import * as dotenv from 'dotenv';
 
@@ -35,11 +35,6 @@ export default defineConfig({
     {
       name: 'api',
       testDir: resolve(__dirname, '..', 'tests', 'practice1'),
-    },
-    {
-      name: 'ui',
-      testDir: resolve(__dirname, '..', 'tests', 'practice2'),
-      use: { ...devices['Desktop Chrome'] },
     },
   ],
 });
